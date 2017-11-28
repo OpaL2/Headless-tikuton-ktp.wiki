@@ -187,7 +187,7 @@ VNC -palvelu pysyy päällä niin pitkään, kuin kone on päällä. Uudelleenk�
 ``` shell
 ~/startXVNCservice.sh
 ```
-Halutessasi voit suorittaa skriptin käynnistyksen yhteydessä crontab:n tai systemctl:n avulla. Näihin löytyy ohjeita [Ubuntun dokumentaatiosta](https://help.ubuntu.com/community/CronHowto).
+Halutessasi voit suorittaa skriptin käynnistyksen yhteydessä esimerkiksi crontabin avulla. Tähän löytyy ohjeita [Ubuntun dokumentaatiosta](https://help.ubuntu.com/community/CronHowto).
 
 ## Tikuttoman KTP:n käyttö
 
