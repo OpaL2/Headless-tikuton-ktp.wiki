@@ -187,7 +187,7 @@ VNC -palvelu pysyy päällä niin pitkään, kuin kone on päällä. Uudelleenk�
 ``` shell
 ~/startXVNCservice.sh
 ```
-Halutessasi voit suorittaa skriptin käynnistyksen yhteydessä esimerkiksi crontabin avulla. Tähän löytyy ohjeita [Ubuntun dokumentaatiosta](https://help.ubuntu.com/community/CronHowto).
+Virtuaalinen X bufferi ja siihen linkitetty VNC -palvelin on mahdollista käynnistää myös automaattisesti käynnistyksen yhteydessä systemd:n avulla.
 
 ## Tikuttoman KTP:n käyttö
 
