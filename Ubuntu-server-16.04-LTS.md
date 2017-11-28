@@ -2,31 +2,59 @@
 
 Tässä ohjeessa käydään läpi tikuttoman koetilan palvelimen asentaminen etäkäytettävään palvelimeen, jossa ei ole kiinni näyttöä tai näppäimistöä. Etähallinta toteutetaan ssh:n ja VNC:n avulla. Näiden palvelujen rakentamista ja käyttöä ei käsitellä laajemmin tässä dokumentaatiossa. Palvelinta oletetaan hallittavan sisäverkosta käsin, joten palomuurin rakentamista ei myöskään käydä läpi.
 
+Ohjeet vaativat jossain määrin tietoteknistä osaamista ja verkkoteknologian ymmärrystä.
+
 ## Laitteisto
 
-PC kone 2:lla verkkokortilla. Näyttö ja näppäimistö asennusvaiheessa. 
+PC kone 2:lla verkkokortilla. Näyttö ja näppäimistö tarvitaan asennusvaiheessa. 
 
 ## Käyttöjärjestelmän ja ohjelmistojen asennus
 
-Käyttöjärjestelmäksi asennetaan 16.04 LTS ja asennuvaiheessa asennetaan seuraavat ohjelmistot:
+Käyttöjärjestelmäksi asennetaan [Ubuntu server 16.04 LTS](http://releases.ubuntu.com/16.04/ubuntu-16.04.3-server-amd64.img) ja asennuvaiheessa asennetaan seuraavat ohjelmistot:
 * Standard system utilities
 * OpenSSH
 * Samba file server
 
-Asennuksen jälkeen päivitä järjestelmä komennoilla:
+Ohjeita Ubuntu serverin asentamiseen saat [Ubuntun sivuilta](https://tutorials.ubuntu.com/tutorial/tutorial-install-ubuntu-server#0).
+
+Käyttöjärjestelmän asennuksen jälkeen tietokone käynnistyy terminaalinäkymään. Serveriasennus ei sisällä graafista käyttöliittymää. Syötä asennusvaiheessa luomasi käyttäjätilin nimi, ja paina enteriä. Tämän jälkeen sinulta kysytään tilin salasanaa. Salasanan antamisen jälkeen paina taas enteriä. 
+
+Asennuksen jälkeen päivitetään järjestelmä suorittamalla seuraava komento:
 ```shell
-sudo apt update
-sudo apt upgrade
+sudo apt update && sudo apt upgrade
 ```
-Kometojen suorittamisen jälkeen asennetaan loput puuttuvat paketit:
+Järjestelmä pyytää sinulta salasanaasi koska `sudo` avainsana suorittaa päivityskomennot root -käyttäjänä, eli järjestelmän pääkäyttäjänä. Lisäksi sinua pyydetään hyväksymään päivitykset. Hyväksymispyynnön kohdalla anna järjestelmälle syöte `y` ja paina enteriä.
+
+Kun järjestelmä on päivittänyt asennetaan `apt` -työkalulla tarvittava ohjelmistot:
 ```shell
 sudo apt install vagrant virtualbox-qt xvfb x11vnc
 ```
-Pakettien asentamisen jälkeen aletaan konfiguroida järjestelmää.
+
+Käyttöjärjestelmä pyytää sinua taas hyväksymään asennukset.
 
 ## Verkon konfigurointi
 Suorita komento `ip addr show` selvittääksesi järjestelmän käytössä olevien verkkokorttien
-nimet. Ota korttien numerot ja nimet ylös. Tässä dokumentaatiossa nämä kortit nimetään seuraavasti:
+nimet. Mikäli koneessasi on kaksi verkkokorttia kiinni, saat seuraavanlaisen tulosteen:
+```
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 90:1b:0e:5c:12:45 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::921b:eff:fe5c:1245/64 scope link 
+       valid_lft forever preferred_lft forever
+3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether ac:29:3a:db:8b:c9 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.0.2/24 brd 192.168.0.255 scope global eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::ae29:3aff:fedb:8bc9/64 scope link 
+       valid_lft forever preferred_lft forever
+```
+
+Otetaan ylös korttien nimet ja verkot mihin ne ovat kiinnitetty, jolloin saadaan seuraava taulukko:
 1. `lo` -- local loopback verkkokortti
 2. `eth0` -- Etäkäyttöverkon verkkokortti
 3. `eth1` -- Abittiverkon verkkokortti
@@ -84,7 +112,9 @@ pre-down ifconfig $IFACE down
 
 Muokkauksen jälkeen sulje tiedosto painamalla ctrl+x ja tämän jälkeen y tallentaaksesi tiedoston.
 
-Lisätään vielä nimipalvelinasetukset koetilan palvelimelle. Avaa asetustiedosto komennolla:
+Lisätään vielä nimipalvelinasetukset koetilan palvelimelle. Nämä joudutaan laittamaan käsin, koska määrittelimme koneelle kiinteän ip osoitteen etäkäyttöä varten. Mikäli näitä ei määrittele, järjestelmä ei pysty selvittämään url:n takana olevaa palvelinta.
+
+ Avaa asetustiedosto komennolla:
 ```shell
 sudo nano /etc/resolvconf/reslov.conf.d/base
 ```
@@ -103,67 +133,49 @@ sudo reboot
 
 Mikäli verkko on oikein kofiguroitu, ja asensit ssh:n käyttöjärjestelmän yhteydessä voit ottaa etähyteyden ssh:n avulla käyttäen koepalvelimen hallintaverkon ip-osoitetta.
 
+Mac ja Linux -koneilta ssh yhteyden saa antamalla terminaaliin (MacOS:ssä nimellä Pääte, löytyy apuohjelmien alta) komennon:
+```
+ssh <käyttäjätunnus>@<palvelimen ip osoite>
+```
+
+Windows -järjestelmän kanssa tarvitaan erillinen ssh -työkalu yhteyden muodostamiseksi. Esimerkiksi [Putty](http://www.putty.org/), johon löytyy käyttöohjeita [täältä](https://www.ssh.com/ssh/putty/windows/).
+
 ## Tikuttoman KTP:n asennus
 
-Asennetaan tikuton ktp ajamalla seuraavat komennot:
+Asennetaan tikuton ktp ja käynnistysskripti ajamalla seuraavat komennot:
 ```shell
 mkdir ~/ktp ~/ktp-jako && cd ~/ktp
 wget http://static.abitti.fi/usbimg/qa/vagrant/Vagrantfile
 cd ~
-```
-
-Lisäksi luodaan käynnistysskripti koepalvelinta varten.
-Avataan uusi tiedosto komennolla:
-```shell
-nano ~/startKTP.sh
-```
-Kirjoitetaan tiedostolle seuraava sisältö:
-```shell
-#!/bin/sh
-
-export DISPLAY=:1
-
-cd ~/ktp
-
-vagrant up
-```
-
-Sulje ja tallenna tiedosto painamalla ctrl+x ja sen jälkeen y.
-
-Lopuksi annetaan skriptille suoritusoikeudet:
-```shell
+wget https://raw.githubusercontent.com/OpaL2/Headless-tikuton-ktp/master/src/ubuntu_server_16_04_LTS/startKTP.sh
 chmod +x ~/startKTP.sh
 ```
 
-## VNC-etäkäyttöyhteyden rakentaminen
-
-Tämän jälkeen luodaan käynnistysskripti etähallintaa varten. Luodaan uusi skripti suorittamalla komento:
-```shell
-nano ~/startXVNCservice.sh
+Nyt koetilan palvelin voitaisiin käynnistää komennolla:
 ```
-Avautuvaan tekstieditoriin kirjoitetaan seuraava sisältö:
-```shell
-#!/bin/sh
-
-Xvfb :1 -screen 0 1024x786x16 &
-
-x11vnc -sleepin 5 -display :1 -bg -forever -shared -nopw -listen localhost -xkb
+~/startKTP.sh
 ```
 
-Ja taas suljetaan ja tallennetaan tiedosto.
-Tämä skripti käynnistää virtuaalisen X -serverin, joka vastaa virtuaalista työpöytää tietokoneen muistissa, ja liittää siihen VNC -serverin jonka avulla työpöydän voi avata etänä toiselta koneelta.
+## VNC -etäkäyttöyhteyden rakentaminen
 
-Annetaan skriptille suoritusoikeudet ja ajetaan se käynnistääksemme etätyöpöytäpalvelun.
-```shell
+VNC -etäkäyttöyhteyttä varten haetaan skripti, joka luo virtuaalisen työpöydän, sekä liittää siihen VNC -serverin:
+```
+cd ~
+wget https://raw.githubusercontent.com/OpaL2/Headless-tikuton-ktp/master/src/ubuntu_server_16_04_LTS/startXVNCservice.sh
 chmod +x ~/startXVNCservice.sh
-~/startXVNCservice.sh
 ```
 
-Nyt etäkoneelta tunneloi ssh:n avulla tunneloi palvelinkoneen portti 5900 etähallintakoneen porttiin 5900. Linux ja Mac -koneilla tämä voidaan suorittaa ajamalla komentorivikomento:
-```shell
-ssh -N -T -L 5900:localhost:5900 <käyttäjänimi>@<palvelimen ip osoite>
+Tämän jälkeen VNC -etäkäyttöyhteyden saa päälle komennolla:
 ```
-Windows -tietokoneissa tarvitset ssh -etäyhteystyökalun esimerkiksi putty:n. Tunnelin luomista varten tutustu putty:n ohjeisiin.
+~/startXVCNservice.sh
+```
+
+
+Nyt etäkoneelta tunneloi ssh:n avulla tunneloi palvelinkoneen portti 5900 etähallintakoneen porttiin 5900. Linux ja Mac -koneilla tämä voidaan suorittaa ajamalla etähallintakoneella komentorivikomento:
+```
+ssh -L 5900:localhost:5900 <käyttäjänimi>@<palvelimen ip osoite>
+```
+Windows -tietokoneissa tutustu [Puttyn ohjeisiin](https://www.ssh.com/ssh/putty/windows/#sec-Tunneling-options).
 
 Nyt voit avata etähallintakoneella VNC -yhteyden osoitteeseen localhost, jolloin saat yhteyden palvelimen VNC -ohjelmistoon. Huomioi, että ssh yhteys, joka teki porttitunneloinnin tulee pitää auki koko VNC session ajan.
 
@@ -175,7 +187,7 @@ VNC -palvelu pysyy päällä niin pitkään, kuin kone on päällä. Uudelleenk�
 ``` shell
 ~/startXVNCservice.sh
 ```
-Halutessasi voit suorittaa skriptin käynnistyksen yhteydessä crontab:n tai systemctl:n avulla. Näihin löytyy ohjeita Ubuntun dokumentaatiosta.
+Halutessasi voit suorittaa skriptin käynnistyksen yhteydessä crontab:n tai systemctl:n avulla. Näihin löytyy ohjeita [Ubuntun dokumentaatiosta](https://help.ubuntu.com/community/CronHowto).
 
 ## Tikuttoman KTP:n käyttö
 
@@ -187,14 +199,14 @@ Palvelin käynnistää itsensä VNC:n läpi saatavalle ruudulle. Ensimmäisellä
 
 ## KTP:n koe- ja vastauskansion jakaminen samba -tiedostojakopalvelimen avulla
 
-Tikuton KTP käyttää asennusvaiheessa luotua ktp-jako -kansiota muistitikun tilalla. Etäkäyttöä varten jaetaan tämä kansio samba tiedostonjakopalvelun avulla, joka asennettiin asennuksen yhteydessä. Samba -tiedostonjakopalvelu näkyy kaikilla samassa verkossa olevilla koneilla verkkolevynä, ja on siten erittäin hyvin alustayhteensopiva ratkaisu.
+Tikuton KTP käyttää asennusvaiheessa luotua ktp-jako -kansiota muistitikun tilalla. Etäkäyttöä varten jaetaan tämä kansio samba tiedostonjakopalvelun avulla, joka asennettiin asennuksen yhteydessä. Samba -tiedostonjakopalvelu näkyy kaikilla samassa verkossa olevilla koneilla verkkolevynä.
 
 Aloitetaan avaamalla samban konfiguraatiotiedosto komennolla:
 ```shell
 sudo nano /etc/samba/smb.conf
 ```
 
-Mikäli samba on asennettuna tämä avaa pitkän konfiguraatiotiedoston samba palveluille. Ensimmäisenä muokataan tiedostosta osiota Networking, johon tehdään seuraavat muutokset:
+Mikäli samba on asennettuna tämä avaa pitkän konfiguraatiotiedoston. Ensimmäisenä muokataan tiedostosta osiota Networking, johon tehdään seuraavat muutokset:
 ```
 intefaces = 127.0.0.0/8 eth0
 
@@ -203,7 +215,7 @@ bind interfaces only = yes
 
 Näiden rivien muokkaamisen jälkeen lisää tiedoston loppuun seraavat rivit:
 ```
-[Abitti KTP]
+[Abitti_KTP]
 path = /home/<käyttäjänimi>/ktp-jako
 valid users = <käyttäjänimi>
 read only = no
@@ -212,8 +224,8 @@ read only = no
 Nyt sulje ja tallenna muokattu tiedosto.
 
 Asetustiedoston muokkaamisen lisäksi tulee käyttäjästä tehdä erikseen samba -käyttäjä. Tämä tapahtuu komennolla:
-```shell
-smbpasswd -a käyttäjänimi
+```
+smbpasswd -a <käyttäjänimi>
 ```
 
 Lopuksi käynnistetään samba -tiedostojakopalvelu uudestaan komennolla:
