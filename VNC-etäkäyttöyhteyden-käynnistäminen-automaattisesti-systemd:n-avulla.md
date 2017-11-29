@@ -14,15 +14,15 @@ Asennetaan Xvfb ja x11vnc. Voit ohittaa tämän vaiheen, mikäli olet asentanut 
 sudo apt install xvfb x11vnc
 ```
 
-Siirrytään kotihameistoon ja ladataan palvelukonfiguraatiotiedostot:
+Siirrytään kotihakemistoon ja ladataan palvelukonfiguraatiotiedostot:
 ```shell
+cd ~
 wget https://raw.githubusercontent.com/OpaL2/Headless-tikuton-ktp/master/src/ubuntu_server_16_04_LTS/Xvfb.service
 wget https://raw.githubusercontent.com/OpaL2/Headless-tikuton-ktp/master/src/ubuntu_server_16_04_LTS/x11vnc.service
 ```
 
 Siirretään ladatut tiedostot systemd:n alle ja annetaan niille suoritusoikeudet:
 ```shell
-cd ~
 sudo mv Xvfb.service /etc/systemd/system/
 sudo mv x11vnc.service /etc/systemd/system/
 sudo chmod +x /etc/systemd/system/Xvfb.service
