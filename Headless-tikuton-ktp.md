@@ -1,1 +1,0 @@
-Tähän wikiin lisätään ohjeita etäkäytettävien koetilan palvelimien tekemisestä esimerkiksi kurssikoekäyttöön.
