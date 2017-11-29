@@ -16,7 +16,6 @@ sudo apt install xvfb x11vnc
 
 Siirrytään kotihameistoon ja ladataan palvelukonfiguraatiotiedostot:
 ```shell
-cd ~
 wget https://raw.githubusercontent.com/OpaL2/Headless-tikuton-ktp/master/src/ubuntu_server_16_04_LTS/Xvfb.service
 wget https://raw.githubusercontent.com/OpaL2/Headless-tikuton-ktp/master/src/ubuntu_server_16_04_LTS/x11vnc.service
 ```
