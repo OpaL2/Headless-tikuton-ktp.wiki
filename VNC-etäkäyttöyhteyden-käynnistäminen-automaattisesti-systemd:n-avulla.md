@@ -39,6 +39,5 @@ Nyt voit uudelleenkäynnistää järjestelmän ajamalla komennon `sudo reboot`, 
 
 Mikäli olit konfiguroinut järjestelmän tämän wikin Ubuntu Server 16.04 LTS ohjeilla, poista kotihakemistosta startXVNCservice.sh skripti komennoilla:
 ```shell
-cd ~
 rm startXVNCservice.sh
 ```
