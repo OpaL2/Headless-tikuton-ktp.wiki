@@ -24,22 +24,14 @@ wget https://raw.githubusercontent.com/OpaL2/Headless-tikuton-ktp/master/src/ubu
 Siirretään ladatut tiedostot systemd:n alle ja annetaan niille suoritusoikeudet:
 ```shell
 cd ~
-sudo mv Xvfb.service /lib/systemd/system/
-sudo mv x11vnc.service /lib/systemd/system/
-sudo chmod +x /lib/systemd/system/Xvfb.service
-sudo chmod +x /lib/systemd/system/x11vnc.service
-```
-
-Linkitetään tiedostot systemd:n suoritushakemistoon:
-```shell
-cd /etc/systemd/system/
-sudo ln -s /lib/systemd/system/Xvfb.service Xvfb.service
-sudo ln -s /lib/systemd/system/x11vnc.service x11vnc.service
+sudo mv Xvfb.service /etc/systemd/system/
+sudo mv x11vnc.service /etc/systemd/system/
+sudo chmod +x /etc/systemd/system/Xvfb.service
+sudo chmod +x /etc/systemd/system/x11vnc.service
 ```
 
 Lopuksi annetaan näille palveluille lupa käynnistyä uudelleenkäynnistyksen yhteydessä:
 ```shell
-cd /etc/systemd/system/
 sudo systemctl enable Xvfb.service
 sudo systemctl enable x11vnc.service
 ```
