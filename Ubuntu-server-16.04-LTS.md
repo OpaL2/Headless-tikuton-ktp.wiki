@@ -187,7 +187,7 @@ VNC -palvelu pysyy päällä niin pitkään, kuin kone on päällä. Uudelleenk�
 ``` shell
 ~/startXVNCservice.sh
 ```
-Virtuaalinen X bufferi ja siihen linkitetty VNC -palvelin on mahdollista käynnistää myös automaattisesti käynnistyksen yhteydessä systemd:n avulla.
+Virtuaalinen X bufferi ja siihen linkitetty VNC -palvelin on mahdollista käynnistää myös automaattisesti käynnistyksen yhteydessä systemd:n avulla. Ohjeita tähän löytyy esimerkiksi [täältä](https://github.com/OpaL2/Headless-tikuton-ktp/wiki/X-serverin-ja-VNC:n-k%C3%A4ynnist%C3%A4minen-automaattisesti-systemd:n-avulla).
 
 ## Tikuttoman KTP:n käyttö
 
