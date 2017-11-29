@@ -1,1 +1,1 @@
-Welcome to the Headless-tikuton-ktp wiki!
+Tähän wikiin lisätään ohjeita etäkäytettävien koetilan palvelimien tekemisestä esimerkiksi kurssikoekäyttöön.
