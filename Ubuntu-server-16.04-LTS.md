@@ -162,10 +162,8 @@ sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw allow in on eth0 to any app OpenSSH
 sudo ufw allow in on eth0 to any app Samba
-sudo ufw allow in on eth1 to any port 1:65535/tcp
-sudo ufw allow in on eth1 to any port 1:65535/udp
 ```
-Tässä kiellettiin oletuksena sisääntuleva liikenne, sekä salliittiin ulosmenevä liikenne. Lisäksi sallittiin sisäänpäin ssh ja samba palvelut hallintaverkon adapterilla, sekä kaikki mahdolliset portit Abitti -koeverkossa.
+Tässä kiellettiin oletuksena sisääntuleva liikenne, sekä salliittiin ulosmenevä liikenne. Lisäksi sallittiin sisäänpäin ssh ja samba palvelut hallintaverkon adapterilla. Palomuurissa ei tarvitse erikseen sallia koeverkon adapterille mitään portteja, koska paketit ohjataan suoraan virtuaalikoneelle, joka pyörittää koetilan palvelinta. 
 
 Laitetaan palomuuri päälle komennolla:
 ```
