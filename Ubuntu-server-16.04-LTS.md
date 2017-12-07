@@ -270,7 +270,7 @@ smbpasswd -a <käyttäjänimi>
 
 Lopuksi käynnistetään samba -tiedostojakopalvelu uudestaan komennolla:
 ```shell
-sudo service smb restart
+sudo service smbd restart
 ```
 
 Nyt etähallintakoneen pitäisi nähdä palvelinkoneen jaettu kansio, joka taas näkyy koetilan palvelimen muistitikkuna usb1.
