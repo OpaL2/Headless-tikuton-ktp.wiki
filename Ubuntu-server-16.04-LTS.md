@@ -167,6 +167,11 @@ sudo ufw allow in on eth1 to any port 1:65535/udp
 ```
 Tässä kiellettiin oletuksena sisääntuleva liikenne, sekä salliittiin ulosmenevä liikenne. Lisäksi sallittiin sisäänpäin ssh ja samba palvelut hallintaverkon adapterilla, sekä kaikki mahdolliset portit Abitti -koeverkossa.
 
+Laitetaan palomuuri päälle komennolla:
+```
+sudo ufw enable
+```
+
 Tällä hetkellä yhteys samba ja ssh palveluihin sallitaan kaikista yhteysosoitteista. Tarvittaessa voidaan tehdä tietenkin myös rajoittavampi palomuuri vaihtamalla OpenSSH:n ja Samba:n sallivista komennoista parametri `any` johonkin sopivaan ip-osoitteeseen tai lohkoon.
 
 
