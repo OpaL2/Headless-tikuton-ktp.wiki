@@ -1,12 +1,12 @@
 # Abitin tikuton koetilan palvelin
 
-Tässä ohjeessa käydään läpi tikuttoman koetilan palvelimen asentaminen etäkäytettävään palvelimeen, jossa ei ole kiinni näyttöä tai näppäimistöä. Etähallinta toteutetaan ssh:n ja VNC:n avulla. Näiden palvelujen rakentamista ja käyttöä ei käsitellä laajemmin tässä dokumentaatiossa. Palvelinta oletetaan hallittavan sisäverkosta käsin, joten palomuurin rakentamista ei myöskään käydä läpi.
+Tässä ohjeessa käydään läpi tikuttoman koetilan palvelimen asentaminen etäkäytettävään palvelimeen, jossa ei ole kiinni näyttöä tai näppäimistöä. Etähallinta toteutetaan ssh:n ja VNC:n avulla.
 
 Ohjeet vaativat jossain määrin tietoteknistä osaamista ja verkkoteknologian ymmärrystä.
 
 ## Laitteisto
 
-PC kone 2:lla verkkokortilla. Näyttö ja näppäimistö tarvitaan asennusvaiheessa. 
+PC kone 2:lla verkkokortilla. Näyttö ja näppäimistö tarvitaan asennusvaiheessa. Koneessa tulisi olla vähintään 8Gt verran keskusmuistia.
 
 ## Käyttöjärjestelmän ja ohjelmistojen asennus
 
@@ -140,6 +140,36 @@ ssh <käyttäjätunnus>@<palvelimen ip osoite>
 
 Windows -järjestelmän kanssa tarvitaan erillinen ssh -työkalu yhteyden muodostamiseksi. Esimerkiksi [Putty](http://www.putty.org/), johon löytyy käyttöohjeita [täältä](https://www.ssh.com/ssh/putty/windows/).
 
+## SSH -yhteysasetusten konfigurointi
+Avaa ssh:n konfiguraatiotiedosto komennolla `sudo nano /etc/ssh/sshd_config`
+
+Etsi ja muokkaa tai tarvittaessa lisää seuraavat rivit konfiguraatiotiedostoon. Mikäli rivi alkaa # -merkillä, se tulkitaan kommentiksi. Tarvittaessa voit poistaa # -merkin rivin alusta.
+```
+ListenAddress <palvelimen hallintaverkon ip osoite>
+
+PermitRootLogin no
+```
+Tässä asetettiin ssh -palvelu kuuntelemaan vain hallintaverkkoa ja kiellettiin sisäänkirjautuminen ssh:n yli root -käyttäjänä.
+
+Saattaaksemme muutokset voimaan käynnistetään ssh -palvelu uudestaan komennolla:
+```
+sudo service sshd restart
+```
+## Palomuurin konfigurointi ufw:n avulla
+Rakennetaan palomuuri palvelimelle ajamalla seuraavat komennot:
+```
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow in on eth0 to any app OpenSSH
+sudo ufw allow in on eth0 to any app Samba
+sudo ufw allow in on eth1 to any port 1:65535/tcp
+sudo ufw allow in on eth1 to any port 1:65535/udp
+```
+Tässä kiellettiin oletuksena sisääntuleva liikenne, sekä salliittiin ulosmenevä liikenne. Lisäksi sallittiin sisäänpäin ssh ja samba palvelut hallintaverkon adapterilla, sekä kaikki mahdolliset portit Abitti -koeverkossa.
+
+Tällä hetkellä yhteys samba ja ssh palveluihin sallitaan kaikista yhteysosoitteista. Tarvittaessa voidaan tehdä tietenkin myös rajoittavampi palomuuri vaihtamalla OpenSSH:n ja Samba:n sallivista komennoista parametri `any` johonkin sopivaan ip-osoitteeseen tai lohkoon.
+
+
 ## Tikuttoman KTP:n asennus
 
 Asennetaan tikuton ktp ja käynnistysskripti ajamalla seuraavat komennot:
@@ -151,25 +181,35 @@ wget https://raw.githubusercontent.com/OpaL2/Headless-tikuton-ktp/master/src/ubu
 chmod +x ~/startKTP.sh
 ```
 
-Nyt koetilan palvelin voitaisiin käynnistää komennolla:
-```
-~/startKTP.sh
-```
-
 ## VNC -etäkäyttöyhteyden rakentaminen
+Konfiguroidaan VNC -etäkäyttöyhteys käynnistymään automaattisesti järjestelmän käynnistyksen yhteydessä.
 
-VNC -etäkäyttöyhteyttä varten haetaan skripti, joka luo virtuaalisen työpöydän, sekä liittää siihen VNC -serverin:
-```
+Siirrytään kotihakemistoon ja ladataan palvelukonfiguraatiotiedostot:
+```shell
 cd ~
-wget https://raw.githubusercontent.com/OpaL2/Headless-tikuton-ktp/master/src/ubuntu_server_16_04_LTS/startXVNCservice.sh
-chmod +x ~/startXVNCservice.sh
+wget https://raw.githubusercontent.com/OpaL2/Headless-tikuton-ktp/master/src/ubuntu_server_16_04_LTS/Xvfb.service
+wget https://raw.githubusercontent.com/OpaL2/Headless-tikuton-ktp/master/src/ubuntu_server_16_04_LTS/x11vnc.service
 ```
 
-Tämän jälkeen VNC -etäkäyttöyhteyden saa päälle komennolla:
-```
-~/startXVCNservice.sh
+Siirretään ladatut tiedostot systemd:n alle ja annetaan niille suoritusoikeudet:
+```shell
+sudo mv Xvfb.service /etc/systemd/system/
+sudo mv x11vnc.service /etc/systemd/system/
+sudo chmod +x /etc/systemd/system/Xvfb.service
+sudo chmod +x /etc/systemd/system/x11vnc.service
 ```
 
+Lopuksi annetaan näille palveluille lupa käynnistyä uudelleenkäynnistyksen yhteydessä:
+```shell
+sudo systemctl enable Xvfb.service
+sudo systemctl enable x11vnc.service
+```
+
+Käynnistä VNC -palvelu ajamalla komennot:
+```
+sudo service Xvfb start
+sudo service x11vnc start
+```
 
 Nyt etäkoneelta tunneloi ssh:n avulla tunneloi palvelinkoneen portti 5900 etähallintakoneen porttiin 5900. Linux ja Mac -koneilla tämä voidaan suorittaa ajamalla etähallintakoneella komentorivikomento:
 ```
@@ -183,11 +223,7 @@ VNC ohjelmistoja ovat esimerkiksi RealVNC, joka on saatavilla kaikille yleisille
 
 Mikäli kaikki on mennyt oikein tulisi VNC -ohjelmiston avata musta ruutu etäyhteyden merkiksi. VNC -ohjelmisto antaa todennäköisesti varoituksen, että yhteys on salaamaton. Varoituksen voi jäättää huomioimatta, koska ssh yhteys salaa VNC:n yli tapahtuvan liikenteen.
 
-VNC -palvelu pysyy päällä niin pitkään, kuin kone on päällä. Uudelleenkäynnistyksen jälkeen VNC -palvelin saadaa pyörimään komennolla:
-``` shell
-~/startXVNCservice.sh
-```
-Virtuaalinen X bufferi ja siihen linkitetty VNC -palvelin on mahdollista käynnistää myös automaattisesti käynnistyksen yhteydessä systemd:n avulla. Ohjeita tähän löytyy esimerkiksi [täältä](https://github.com/OpaL2/Headless-tikuton-ktp/wiki/X-serverin-ja-VNC:n-k%C3%A4ynnist%C3%A4minen-automaattisesti-systemd:n-avulla).
+Tällä konfiguroinnilla VNC -palvelin käynnistyy automaattisesti uudelleenkäynnistyksen yhteydessä.
 
 ## Tikuttoman KTP:n käyttö
 
@@ -195,6 +231,7 @@ Kun VNC -palvelu on päällä palvelimella (etähallintakoneen ei tarvitse muodo
 ```shell
 ~/startKTP.sh
 ```
+
 Palvelin käynnistää itsensä VNC:n läpi saatavalle ruudulle. Ensimmäisellä käynnistyskerralla käynnistyminen vie aikaa n. 20 min, koska palvelin lataa itsensä verkon kautta, mutta seuraavilla kerroilla tämä tapahtuu huomattavasti nopeammin. Käynnistyksen yhteydessä kysytään verkkokorttia, josta valitaan koeverkkoon yhdistetty kortti. Kortti on käynnistetty automaattisesti tietokoneen käynnistymisen yhteydessä, joten siitä ei tarvitse erikseen huolehtia.
 
 ## KTP:n koe- ja vastauskansion jakaminen samba -tiedostojakopalvelimen avulla
