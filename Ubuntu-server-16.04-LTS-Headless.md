@@ -6,7 +6,7 @@ Ohjeet vaativat jossain määrin tietoteknistä osaamista ja verkkoteknologian y
 
 ## Laitteisto
 
-PC kone 2:lla verkkokortilla. Näyttö ja näppäimistö tarvitaan asennusvaiheessa. Koneessa tulisi olla vähintään 8Gt verran keskusmuistia.
+PC kone 2:lla verkkokortilla. Näyttö ja näppäimistö tarvitaan asennusvaiheessa. Koneen muut spesifikaatiot riippuvat YTL:n ohjeista, mutta yleensä quad core -prosessori ja 16 Gt keskusmuistia riittää hyvin.
 
 ## Käyttöjärjestelmän ja ohjelmistojen asennus
 
