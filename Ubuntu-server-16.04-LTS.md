@@ -1,10 +1,10 @@
 # Abitin tikuton koetilan palvelin
 
-Tässä ohjeessa käydään yksityiskohtaisesti läpi tikuttoman koetilan palvelimen asentaminen graafisella käyttöliittymällä. Asennusohjeet pyrkivät noudattamaan [Digiabi-os](https://github.com/digabi/digabi-os/wiki/Tikuton-KTP-(Ubuntu)):n ja [YTL]():n ohjeistusta.
+Tässä ohjeessa käydään yksityiskohtaisesti läpi tikuttoman koetilan palvelimen asentaminen graafisella käyttöliittymällä. Asennusohjeet pyrkivät noudattamaan [Digiabi-os](https://github.com/digabi/digabi-os/wiki/Tikuton-KTP-(Ubuntu)):n ja [YTL](https://www.ylioppilastutkinto.fi/images/sivuston_tiedostot/Ajankohtaista/ytl_palvelinohje_2018_fi.pdf):n ohjeistusta.
 
 ## Laitteisto
 
-Tietokoneen tulisi noudattaa [YTL]():n ohjeistusta. Kuitenkin neliytiminen prosessori ja 16Gt:n keskusmuisti, sekä 1Gb kaistan omaava verkkokortti tarjoavat riittävää suorituskykyä jopa 250 kokelaan koeverkkoihin. SSD -massamuistien käyttäminen on erittäin suotavaa niiden nopeuden ja toimintavarmuuden takia.
+Tietokoneen tulisi noudattaa [YTL](https://www.ylioppilastutkinto.fi/images/sivuston_tiedostot/Ajankohtaista/ytl_palvelinohje_2018_fi.pdf):n ohjeistusta. Kuitenkin neliytiminen prosessori ja 16Gt:n keskusmuisti, sekä 1Gb kaistan omaava verkkokortti tarjoavat riittävää suorituskykyä jopa 250 kokelaan koeverkkoihin. SSD -massamuistien käyttäminen on erittäin suotavaa niiden nopeuden ja toimintavarmuuden takia.
 
 ## Käyttöjärjestelmä ja ohjelmistojen asennus
 
