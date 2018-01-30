@@ -56,7 +56,7 @@ curl -Ol http://static.abitti.fi/usbimg/qa/vagrant/Vagrantfile
 cd ..
 ln -s ~/ktp-jako ~/Desktop/kokeet
 touch ~/startKTP.sh
-chmod o+x ~/startKTP.sh
+chmod 744 ~/startKTP.sh
 ln -s ~/startKTP.sh ~/Desktop/kaynnista_palvelin
 ```
 Tässä loimme tarvittavat kansiot, latasimme vagrantfilen, sekä loimme työpöydälle pikakuvakkeen kokeiden kansiota ja palvelimen käynnistyskriptiä varten. 
