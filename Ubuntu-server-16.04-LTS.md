@@ -184,4 +184,4 @@ Kokeen jälkeen paina: `siirrä koesuoritukset USB-muistille` ja tallenna ne. Si
 Palvelinikkuna suljetaan painamalla sammutuspainiketta palvelinikkunan sisältä.
 
 ## Tietokoneen sulkeminen
-Tietokonetta ei tarvitse yleensä sammuttaa, tarvittaessa pyydä järjestelmän ylläpitäjää sammuttamaan palvelin.
+Tietokonetta ei tarvitse yleensä sammuttaa. Tarvittaessa pyydä järjestelmän ylläpitäjää sammuttamaan palvelin.
