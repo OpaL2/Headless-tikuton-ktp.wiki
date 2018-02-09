@@ -163,3 +163,25 @@ Muokkauksen jälkeen sulje tiedosto painamalla ctrl+x, tämän jälkeen y ja lop
 ## Käytön aloittaminen
 
 Käynnistetään tietokone uudestaan komennolla `reboot`, jolloin järjestelmä käynnistyy graafiseen käyttöliittymään ja kirjautuu sisään käyttäjällä koe. Nyt palvelimen pitäisi käynnistyä omaan ikkunaan kaksoisklikkaamalla kaynnista_palvelin -pikakuvaketta. Kokeita saa siirrettyä laittamalla ne työpöydällä olevaan kokeet kansioon.
+
+# Opettajaohje
+
+## Koetilan palvelimen käynnistys
+Käynnistä tietokone painamalla virtanäppäintä, jos se ei ole jo käynnissä.
+
+Käynnistä palvelin kaksoisklikkaamalla `kaynnista_palvelin` -pikakuvaketta. Käynnistymiseen voi kulua jonkin aikaa, mutta koetilan palvelin aukeaa omaan ikkunaansa. 
+
+## Kokeiden siirto tikulta tietokoneelle
+Liitä koetiedoston sisältävä USB-muistitikku tietokoneeseen. Siirrä koetiedosto kansioon `kokeet`, joka löytyy sekä työpöydältä, että tiedostoselaimen sivupalkista.
+
+## Koetehtävien siirto koetilan palvelimelle
+Valitse palvelinikkuna ja klikkaa nappia: `tuo uudet koetehtävät`, ja valitse tuomasi koetiedosto. Syötä purkukoodit ja käynnistä koe normaalisti palvelinikkunasta.
+
+## Vastauksien siirto koetilan palvelimelta tikulle
+Kokeen jälkeen paina: `siirrä koesuoritukset USB-muistille` ja tallenna ne. Siirrä vastaustiedoston kansiosta `kokeet` omalle usb-muistitikullesi.
+
+## Koetilan palvelimen sulkeminen
+Palvelinikkuna suljetaan painamalla sammutuspainiketta palvelinikkunan sisältä.
+
+## Tietokoneen sulkeminen
+Tietokonetta ei tarvitse yleensä sammuttaa, tarvittaessa pyydä järjestelmän ylläpitäjää sammuttamaan palvelin.
